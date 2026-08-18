@@ -1,5 +1,6 @@
 const db = require('../config/database');
 
+// POST /historico-preco
 exports.criarHistoricoPreco = async (req, res) => {
     try {
         const {
@@ -25,7 +26,7 @@ exports.criarHistoricoPreco = async (req, res) => {
         ]);
 
         res.status(201).json({
-            mensagem: 'Histórico cadastrado com sucesso',
+            mensagem: 'Histórico de preço cadastrado com sucesso',
             id_historico_preco: result.insertId
         });
 
@@ -33,29 +34,36 @@ exports.criarHistoricoPreco = async (req, res) => {
         console.error(error);
 
         res.status(500).json({
-            erro: 'Erro ao cadastrar histórico'
+            erro: 'Erro ao cadastrar histórico de preço'
         });
     }
 };
 
-exports.listarHistorico = async (req, res) => {
+// GET /historico-preco/:id_card
+exports.listarHistoricoPreco = async (req, res) => {
     try {
         const { id_card } = req.params;
 
         const [rows] = await db.execute(`
-            SELECT *
+            SELECT
+                id_historico_preco,
+                id_card,
+                preco_min,
+                preco_medio,
+                preco_max,
+                data_coleta
             FROM historico_preco
             WHERE id_card = ?
             ORDER BY data_coleta DESC
         `, [id_card]);
 
-        res.json(rows);
+        res.status(200).json(rows);
 
     } catch (error) {
         console.error(error);
 
         res.status(500).json({
-            erro: 'Erro ao listar histórico'
+            erro: 'Erro ao listar histórico de preços'
         });
     }
 };

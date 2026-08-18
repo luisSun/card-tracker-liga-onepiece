@@ -1,13 +1,14 @@
 const db = require('../config/database');
 
-exports.criarCard = async (req, res) => {
+exports.importarCard = async (req, res) => {
     try {
         const {
             nome,
             codigo,
             jogo,
             set_name,
-            raridade
+            raridade,
+            imagem
         } = req.body;
 
         const [result] = await db.execute(`
@@ -16,19 +17,21 @@ exports.criarCard = async (req, res) => {
                 codigo,
                 jogo,
                 set_name,
-                raridade
+                raridade,
+                imagem
             )
-            VALUES (?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?)
         `, [
             nome,
             codigo,
             jogo,
             set_name,
-            raridade
+            raridade,
+            imagem
         ]);
 
         res.status(201).json({
-            mensagem: 'Carta cadastrada com sucesso',
+            mensagem: 'Carta importada com sucesso',
             id_card: result.insertId
         });
 
@@ -36,10 +39,11 @@ exports.criarCard = async (req, res) => {
         console.error(error);
 
         res.status(500).json({
-            erro: 'Erro ao cadastrar carta'
+            erro: 'Erro ao importar carta'
         });
     }
 };
+
 
 exports.listarCards = async (req, res) => {
     try {
@@ -50,9 +54,8 @@ exports.listarCards = async (req, res) => {
         `);
 
         res.json(rows);
-
-    } catch (error) {
-        console.error(error);
+    } catch (erro) {
+        console.error(erro);
 
         res.status(500).json({
             erro: 'Erro ao listar cartas'

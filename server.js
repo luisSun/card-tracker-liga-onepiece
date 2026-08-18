@@ -5,18 +5,20 @@ const cors = require('cors');
 const compraRoutes = require('./routes/compraRoutes');
 const cardRoutes = require('./routes/cardRoutes');
 const historicoPrecoRoutes = require('./routes/historicoPrecoRoutes');
+const onePieceRoutes = require('./routes/onePieceRoutes');
 
 const app = express();
+
+const port = process.env.PORT || 8016;
 
 app.use(cors());
 app.use(express.json());
 
 app.use('/compras', compraRoutes);
-//app.use('/historico-preco', historicoPrecoRoutes);
-
+app.use('/historico-preco', historicoPrecoRoutes);
 
 app.use('/cards', cardRoutes);
-
+app.use('/op', onePieceRoutes);
 
 const db = require('./config/database');
 
@@ -36,5 +38,5 @@ async function testarConexao() {
 testarConexao();
 
 app.listen(8016, () => {
-    console.log('Servidor iniciado');
+    console.log(`http://127.0.0.1:${port}`);
 });
